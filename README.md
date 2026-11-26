@@ -73,6 +73,66 @@ Client-server chat applications are versatile tools that facilitate real-time co
 
 Client-server chat applications are foundational to real-time communication over networks. They incorporate principles of socket programming, communication protocols, and security mechanisms to provide a seamless user experience. Understanding the basics of client-server chat applications is essential for developers involved in networked application development, as they form the backbone of various collaborative communication systems. As technology evolves, chat applications continue to adapt, incorporating new features and technologies to enhance user interaction and connectivity.
 
+PROGRAM:
+
+SERVER:
+```
+import socket
+
+server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+server.bind(("127.0.0.1", 8000))
+server.listen(1)
+
+print("Server is waiting for a client...")
+
+connection, address = server.accept()
+print("Client connected:", address)
+
+while True:
+    data = connection.recv(1024)
+
+    if not data:
+        break
+
+    message = data.decode()
+    print("Client:", message)
+
+    connection.sendall(message.encode())
+
+connection.close()
+server.close()
+print("Server closed.")
+```
+
+CLIENT:
+```
+import socket
+
+client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+client.connect(("127.0.0.1", 8000))
+
+print("Connected to the echo server.")
+print("Type exit to stop.")
+
+while True:
+    message = input("Client: ")
+
+    if message.lower() == "exit":
+        break
+
+    client.sendall(message.encode())
+
+    reply = client.recv(1024).decode()
+    print("Server:", reply)
+
+client.close()
+```
+
+OUTPUT:
+CLIENT&SERVER:
+<img width="1535" height="862" alt="WhatsApp Image 2026-11-26 at 1 58 58 PM" src="https://github.com/user-attachments/assets/fbf0a589-0f5f-4be4-9221-2a58b08019dc" />
+
+
 
 ## Result:
 
